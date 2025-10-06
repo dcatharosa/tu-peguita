@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Currículum</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header><h1>📄 Crear currículum</h1></header>
+  <main>
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <input type="text" id="experiencia" placeholder="Experiencia">
+    <input type="text" id="educacion" placeholder="Educación">
+    <button class="btn" id="generar">Generar CV</button>
+    <div id="cv"></div>
+    <a href="/index.html" class="btn">⬅️ Volver</a>
+  </main>
+  <script>
+    document.getElementById("generar").onclick = ()=>{
+      const nombre=document.getElementById("nombre").value||"Nombre";
+      const exp=document.getElementById("experiencia").value||"Experiencia";
+      const edu=document.getElementById("educacion").value||"Educación";
+      const cv=`Nombre: ${nombre}
+Experiencia: ${exp}
+Educación: ${edu}`;
+      document.getElementById("cv").innerHTML="<pre>"+cv+"</pre>";
+    };
+  </script>
+</body>
+</html>

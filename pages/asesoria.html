@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Asesoría</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header><h1>💬 Asesoría</h1></header>
+  <main>
+    <p>Responde tus dudas laborales. Ejemplo interactivo:</p>
+    <input type="text" id="pregunta" placeholder="Escribe tu duda">
+    <button id="responder" class="btn">Preguntar</button>
+    <div id="respuesta"></div>
+    <a href="/index.html" class="btn">⬅️ Volver</a>
+  </main>
+  <script>
+    const respuestas = {
+      "como hacer currículum":"Debes incluir tus datos, experiencia y educación",
+      "como postular":"Envía un correo formal y tu CV actualizado",
+      "default":"¡Intenta preguntar algo relacionado con empleos o postulación!"
+    };
+    document.getElementById("responder").onclick = ()=>{
+      const q=document.getElementById("pregunta").value.toLowerCase();
+      const r=respuestas[q]||respuestas["default"];
+      document.getElementById("respuesta").innerHTML="<p>"+r+"</p>";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Correo Formal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header><h1>✉️ Crear correo formal</h1></header>
+  <main>
+    <input type="text" id="nombre" placeholder="Tu nombre">
+    <input type="text" id="motivo" placeholder="Motivo del correo">
+    <button class="btn" id="generar">Generar correo</button>
+    <div id="correo"></div>
+    <a href="/index.html" class="btn">⬅️ Volver</a>
+  </main>
+  <script>
+    document.getElementById("generar").onclick = ()=>{
+      const nombre=document.getElementById("nombre").value||"Nombre";
+      const motivo=document.getElementById("motivo").value||"Motivo";
+      const correo=`Estimado/a,
+
+Me permito escribirle para ${motivo}.
+
+Atentamente,
+${nombre}`;
+      document.getElementById("correo").innerHTML="<pre>"+correo+"</pre>";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buscar empleo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header><h1>🔍 Buscar empleo</h1></header>
+  <main>
+    <p>Aquí se mostrarán empleos disponibles. Ejemplos dinámicos:</p>
+    <div id="lista-empleos"></div>
+    <a href="/index.html" class="btn">⬅️ Volver</a>
+  </main>
+  <script>
+    const empleos = [
+      {title:"Asistente Administrativo", location:"Santiago", url:"#"},
+      {title:"Vendedor Retail", location:"Valparaíso", url:"#"},
+      {title:"Desarrollador Web Junior", location:"Concepción", url:"#"},
+    ];
+    const lista = document.getElementById("lista-empleos");
+    empleos.forEach(e => {
+      const div = document.createElement("div");
+      div.innerHTML = `<h3>${e.title}</h3><p>${e.location}</p><a href="${e.url}" target="_blank">Ver oferta</a><hr>`;
+      lista.appendChild(div);
+    });
+  </script>
+</body>
+</html>
